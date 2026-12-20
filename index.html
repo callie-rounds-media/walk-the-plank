@@ -39,16 +39,16 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 
 #hero{padding:0;perspective:1200px}
 #hero .frame{position:absolute;inset:0;overflow:hidden}
-#hero .shade{background:linear-gradient(90deg,rgba(5,5,7,.62) 0%,rgba(5,5,7,.22) 42%,rgba(5,5,7,0) 62%),linear-gradient(0deg,rgba(5,5,7,.6),rgba(5,5,7,0) 35%)}
+#hero .shade{background:linear-gradient(90deg,rgba(30,14,24,.5) 0%,rgba(30,14,24,.18) 42%,rgba(30,14,24,0) 62%),linear-gradient(0deg,rgba(24,12,18,.5),rgba(24,12,18,0) 30%)}
 #hero .bg img{object-position:100% 50%;will-change:transform}
 #hero .inner{padding:0 var(--pad);transform-style:preserve-3d}
 #hero .who{font-size:clamp(20px,2.2vw,32px);font-weight:300;letter-spacing:-.01em;margin-top:26px}
 .wx{display:inline-block;white-space:nowrap}.ch{display:inline-block;will-change:transform,opacity}
-.scrollcue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:6;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.scrollcue{position:absolute;bottom:28px;right:var(--pad);z-index:6;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 
 #hook{padding:0}
 #hook .frame{position:absolute;inset:0;overflow:hidden}
-#hook .shade{background:linear-gradient(90deg,rgba(5,5,7,.8) 0%,rgba(5,5,7,.45) 26%,rgba(5,5,7,0) 40%,rgba(5,5,7,0) 60%,rgba(5,5,7,.45) 74%,rgba(5,5,7,.8) 100%)}
+#hook .shade{background:linear-gradient(90deg,rgba(30,14,24,.72) 0%,rgba(30,14,24,.4) 26%,rgba(30,14,24,0) 42%,rgba(30,14,24,0) 60%,rgba(30,14,24,.4) 74%,rgba(30,14,24,.7) 100%)}
 #hook .inner{max-width:1600px;padding:0 var(--pad);display:grid;grid-template-columns:30% 25%;justify-content:space-between;align-items:center}
 #hook h2{font-size:clamp(38px,4.6vw,78px)}
 #hook .lead{margin:0}
@@ -70,10 +70,16 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 #concept .inner{padding:55vh var(--pad) 44px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
 #concept .lead{margin:0;max-width:600px}
 #plank{padding:0;align-items:flex-start}
-#plank .shade{background:linear-gradient(90deg,rgba(5,5,7,0) 45%,rgba(5,5,7,.5) 100%)}
+#plank .shade{background:linear-gradient(90deg,rgba(5,5,7,.1) 35%,rgba(5,5,7,.72) 100%)}
 #plank .bg img{object-position:50% 50%}
-#plank h2{margin-left:61%;font-size:clamp(34px,4.1vw,68px)}
-#plank .inner{padding:130px var(--pad) 0}
+#plank h2{margin-left:66%;font-size:clamp(32px,3.6vw,60px)}
+#plank .inner{padding:92px var(--pad) 0}
+#hook .bg img{object-position:50% 100%}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;position:relative}
+.duo div{overflow:hidden;height:min(86vh,820px)}
+.duo img{width:100%;height:100%;object-fit:cover}
+.duo div:first-child img{object-position:62% 30%}.duo div:last-child img{object-position:78% 40%}
 
 #gets{background:radial-gradient(60% 60% at 90% 10%,rgba(255,42,75,.24),transparent 70%),var(--ink)}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:60px}
@@ -101,7 +107,8 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 .pay b{display:block;font-weight:200;font-size:32px;letter-spacing:-.04em;line-height:1.1}
 .pay span{display:block;font-size:14px;color:var(--mute);margin-top:8px}
 
-#close .shade{background:linear-gradient(90deg,rgba(5,5,7,.88) 0%,rgba(5,5,7,.5) 48%,rgba(5,5,7,0) 75%)}
+#close .bg{left:26%}
+#close .shade{background:linear-gradient(90deg,#050507 26%,rgba(5,5,7,.72) 42%,rgba(5,5,7,0) 66%)}
 #close .bg img{object-position:70% 50%}
 #close .mail{display:inline-block;margin-top:34px;font-size:clamp(19px,2vw,26px);color:#fff;text-decoration:none;background:var(--red);border-radius:999px;padding:14px 26px;font-weight:400}
 
@@ -124,13 +131,14 @@ h2{font-size:clamp(42px,6.4vw,100px)}
  .eyebrow{margin-bottom:16px;font-size:11px}
  .lead{font-size:16px;margin-top:20px}
  #hero .inner{align-self:flex-end;padding-bottom:84px}
- #hero .bg{bottom:auto;height:76%}#hero .bg img{object-position:50% 50%}
- .half .bg{bottom:auto;height:60%}
+ #hero .bg{bottom:auto;height:auto}#hero .bg img{width:100%;height:auto}.scrollcue{bottom:20px}
+ .half .bg{bottom:auto;height:60%}#close .bg{left:0}
+ .duo{grid-template-columns:1fr}.duo div{height:auto;aspect-ratio:5/4}
  #hook.half .shade,#concept.half .shade,#plank.half .shade,#close.half .shade{background:linear-gradient(0deg,#050507 40%,rgba(5,5,7,.75) 47%,rgba(5,5,7,0) 62%)}
  #hook.half .frame{clip-path:none!important}
- #concept .bg img{object-position:62% 50%}#plank .bg img{object-position:72% 50%}#close .bg img{object-position:100% 50%}
+ #concept .bg img{object-position:62% 50%}#plank .bg img{object-position:50% 70%}#hook .bg img{object-position:56% 50%}#close .bg img{object-position:76% 50%}
  #plank{align-items:flex-end}#plank h2{margin:0;font-size:11.2vw}
- #hero .shade{background:linear-gradient(0deg,#050507 25%,rgba(5,5,7,.6) 33%,rgba(5,5,7,0) 42%)}
+ #hero .shade{background:linear-gradient(0deg,#050507 0%,rgba(5,5,7,0) 12%);bottom:auto;aspect-ratio:1177/1589}
  #hook .inner,#concept .inner{padding-bottom:56px}
  .stats{gap:26px;margin-top:30px;flex-wrap:nowrap}.stats div>span{font-size:13px}.links{margin-top:26px}
  #plank .inner{padding:0 var(--pad) 90px}
@@ -158,7 +166,7 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 </section>
 
 <section class="slide half" id="hook">
-  <div class="frame"><div class="bg"><video muted loop playsinline autoplay preload="metadata" poster="assets/hook-poster.jpg"><source src="assets/hook.mp4" type="video/mp4"></video></div><div class="shade"></div></div>
+  <div class="frame"><div class="bg"><img src="assets/hook.jpg" alt="Concept render: the pirate ship hanging on long cables from the Vavada balloon, a pirate stepping off the plank"></div><div class="shade"></div></div>
   <div class="inner"><h2 class="r">What if a pirate ship <span class="grad">sailed the sky?</span></h2>
   <p class="lead r d2">A vintage pirate ship, hung beneath the biggest hot air balloon in the world, above the clouds. A crew of pirates. And every one of them walks the plank, into freefall.</p></div>
 </section>
@@ -174,13 +182,15 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 <section class="slide half" id="concept">
   <div class="bg"><img src="assets/swords.jpg" alt="Concept render: pirates in a staged sword fight on the deck, each wearing a parachute"></div><div class="shade"></div>
   <div class="inner"><div><div class="eyebrow r">The concept</div><h2 class="r d1">The <span class="grad">build.</span></h2></div>
-  <p class="lead r d2">A full-size vintage pirate ship, rigged beneath the world's biggest hot air balloon. Vavada on the balloon, the sails and the hull. We rise above the clouds over Boituva, Brazil, one of the world's skydiving capitals.</p></div>
+  <p class="lead r d2">A full-size vintage pirate ship, rigged beneath the world's biggest hot air balloon. Vavada on the balloon and the hull. We rise above the clouds over Boituva, Brazil, one of the world's skydiving capitals.</p></div>
 </section>
 
 <section class="slide half" id="plank">
-  <div class="bg"><img src="assets/plank.jpg" alt="Concept render: a pirate in freefall just after stepping off the plank"></div><div class="shade"></div>
+  <div class="bg"><img src="assets/boots.jpg" alt="Concept render: looking down past a pirate's boots at the end of the plank, clouds far below"></div><div class="shade"></div>
   <div class="inner"><h2 class="r">Then the crew walks the plank, <span class="grad">straight into a skydive.</span></h2></div>
 </section>
+
+<section class="duo" aria-label="Concept renders"><div><img src="assets/blonde.jpg" alt="Concept render: a pirate on deck at sunrise with a cutlass on their shoulder"></div><div><img src="assets/jump.jpg" alt="Concept render: a pirate leaping off the plank while the crew cheers"></div></section>
 
 <section class="slide" id="gets"><div class="inner">
   <div class="eyebrow r">The partnership</div><h2 class="r d1">What Vavada <span class="grad">gets.</span></h2>
@@ -223,14 +233,14 @@ function count(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.data
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(!reduced)e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}}),{threshold:.2});
 $$('.slide').forEach(s=>io.observe(s));
 $$('.split').forEach(el=>el.innerHTML=el.textContent.split(' ').map(w=>'<span class="wx">'+[...w].map(c=>'<span class="ch">'+c+'</span>').join('')+'</span>').join(' '));
-const v=$('#hook video');const kick=()=>{if(v.paused){const p=v.play();p&&p.catch(()=>{})}};
-['touchstart','click','scroll'].forEach(e=>addEventListener(e,kick,{passive:true}));
 if(window.gsap&&!reduced){gsap.registerPlugin(ScrollTrigger);
  gsap.fromTo('#hero .wx',{y:60,opacity:0},{y:0,opacity:1,stagger:.14,duration:1.1,ease:'power3.out',delay:.1});
  gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=90%',scrub:1,pin:true,anticipatePin:1}})
   .to('#hero .bg img',{scale:1.28,transformOrigin:'72% 60%',ease:'none'},0)
   .fromTo('#hero .ch',{y:0,rotate:0,opacity:1},{immediateRender:false,y:()=>innerHeight*.9,rotate:()=>gsap.utils.random(-70,70),opacity:0,stagger:{each:.02,from:'start'},ease:'power2.in'},.05)
   .to('#hero .who,#hero .scrollcue',{opacity:0,duration:.2},0);
+ gsap.fromTo('#hook .bg img',{scale:1.1,transformOrigin:'50% 100%'},{scale:1,ease:'none',scrollTrigger:{trigger:'#hook',start:'top bottom',end:'bottom top',scrub:1}});
+ $$('.duo img').forEach(i=>gsap.fromTo(i,{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:i.parentNode,start:'top bottom',end:'bottom top',scrub:1}}));
  gsap.fromTo('#hook .frame',{clipPath:'circle(12% at 50% 45%)'},{clipPath:'circle(120% at 50% 45%)',ease:'power1.inOut',scrollTrigger:{trigger:'#hook',start:'top 90%',end:'top 5%',scrub:1}});
 }
 // route line + X
