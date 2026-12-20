@@ -226,10 +226,10 @@ $$('.split').forEach(el=>el.innerHTML=el.textContent.split(' ').map(w=>'<span cl
 const v=$('#hook video');const kick=()=>{if(v.paused){const p=v.play();p&&p.catch(()=>{})}};
 ['touchstart','click','scroll'].forEach(e=>addEventListener(e,kick,{passive:true}));
 if(window.gsap&&!reduced){gsap.registerPlugin(ScrollTrigger);
- gsap.from('#hero .ch',{z:-600,opacity:0,rotateX:35,stagger:.035,duration:1.2,ease:'power3.out',delay:.15});
+ gsap.fromTo('#hero .wx',{y:60,opacity:0},{y:0,opacity:1,stagger:.14,duration:1.1,ease:'power3.out',delay:.1});
  gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=90%',scrub:1,pin:true,anticipatePin:1}})
   .to('#hero .bg img',{scale:1.28,transformOrigin:'72% 60%',ease:'none'},0)
-  .to('#hero .ch',{y:()=>innerHeight*.9,rotate:()=>gsap.utils.random(-70,70),opacity:0,stagger:{each:.02,from:'start'},ease:'power2.in'},.05)
+  .fromTo('#hero .ch',{y:0,rotate:0,opacity:1},{immediateRender:false,y:()=>innerHeight*.9,rotate:()=>gsap.utils.random(-70,70),opacity:0,stagger:{each:.02,from:'start'},ease:'power2.in'},.05)
   .to('#hero .who,#hero .scrollcue',{opacity:0,duration:.2},0);
  gsap.fromTo('#hook .frame',{clipPath:'circle(12% at 50% 45%)'},{clipPath:'circle(120% at 50% 45%)',ease:'power1.inOut',scrollTrigger:{trigger:'#hook',start:'top 90%',end:'top 5%',scrub:1}});
 }
