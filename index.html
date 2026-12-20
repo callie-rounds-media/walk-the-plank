@@ -21,6 +21,8 @@ body:after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;o
 .bar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);font-size:13px;letter-spacing:.02em;transition:background .4s}
 .bar.solid{background:linear-gradient(180deg,rgba(5,5,7,.8),rgba(5,5,7,0))}
 .bar img{height:15px;width:auto}
+.lock{display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .4s}.bar.past .lock{opacity:1}
+.bar .lock .av{width:26px;height:26px;border-radius:50%;object-fit:cover}.lock b{font-weight:400;font-size:14px}.lock i{font-style:normal;opacity:.8}
 .bar span{text-shadow:0 1px 12px rgba(0,0,0,.45)}
 .progress{position:fixed;left:0;top:0;height:2px;background:var(--red);z-index:41;width:0;box-shadow:0 0 12px var(--red)}
 .slide{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:120px var(--pad)}
@@ -42,7 +44,15 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 #hero .shade{background:linear-gradient(90deg,rgba(30,14,24,.5) 0%,rgba(30,14,24,.18) 42%,rgba(30,14,24,0) 62%),linear-gradient(0deg,rgba(24,12,18,.5),rgba(24,12,18,0) 30%)}
 #hero .bg img{object-position:100% 50%;will-change:transform}
 #hero .inner{padding:0 var(--pad);transform-style:preserve-3d}
-#hero .who{font-size:clamp(20px,2.2vw,32px);font-weight:300;letter-spacing:-.01em;margin-top:26px}
+.duet{display:flex;align-items:center;gap:24px;margin-bottom:34px}
+.person{display:flex;align-items:center;gap:16px;text-decoration:none}
+.ring{width:92px;height:92px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5);flex:none}
+.ring img{width:100%;height:100%;border-radius:50%;border:3px solid #14101a;object-fit:cover}
+.nm b{display:block;font-weight:400;font-size:clamp(22px,2.1vw,30px);letter-spacing:-.02em;line-height:1.15}
+.nm em{display:flex;align-items:center;gap:7px;font-style:normal;font-size:16px;color:rgba(255,255,255,.88);margin-top:4px}
+.ig{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9}.ig .dot{fill:#fff;stroke:none}
+.duet .x{font-size:34px;font-weight:200}
+.duet .vv{height:clamp(24px,2.5vw,36px);width:auto}
 .wx{display:inline-block;white-space:nowrap}.ch{display:inline-block;will-change:transform,opacity}
 .scrollcue{position:absolute;bottom:28px;right:var(--pad);z-index:6;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 
@@ -130,7 +140,8 @@ h2{font-size:clamp(42px,6.4vw,100px)}
  h1{font-size:19vw}h2{font-size:11.2vw}
  .eyebrow{margin-bottom:16px;font-size:11px}
  .lead{font-size:16px;margin-top:20px}
- #hero .inner{align-self:flex-end;padding-bottom:84px}
+ #hero .inner{align-self:flex-end;padding-bottom:56px}
+ .duet{gap:13px;margin-bottom:16px}.person{gap:11px}.ring{width:60px;height:60px;padding:2px}.ring img{border-width:2px}.nm b{font-size:19px}.nm em{font-size:14px;margin-top:1px}.ig{width:16px;height:16px}.duet .x{font-size:24px}.duet .vv{height:21px}
  #hero .bg{bottom:auto;height:auto}#hero .bg img{width:100%;height:auto}.scrollcue{bottom:20px}
  .half .bg{bottom:auto;height:60%}#close .bg{left:0}
  .duo{grid-template-columns:1fr}.duo div{height:auto;aspect-ratio:5/4}
@@ -157,16 +168,17 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 <body>
 <svg id="route"><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><path class="rev"/></mask></defs><path class="dash" mask="url(#m)"/><path id="xmark"/></svg>
 <div class="progress" id="progress"></div>
-<div class="bar" id="bar"><img src="assets/vavada.svg" alt="Vavada"><span>Walk the Plank</span></div>
+<div class="bar" id="bar"><div class="lock"><img class="av" src="assets/freddy-ig.jpg" alt=""><b>Freddy Chase</b><i>×</i><img src="assets/vavada.svg" alt="Vavada"></div><span>Walk the Plank</span></div>
 
 <section class="slide" id="hero">
   <div class="frame"><div class="bg"><picture><source media="(max-width:640px)" srcset="assets/hero-m.jpg"><img src="assets/hero.jpg" alt="Concept render: a pirate ship hung beneath a giant black Vavada hot air balloon, above the clouds"></picture></div><div class="shade"></div></div>
-  <div class="inner"><h1><span class="split">Walk the</span><br><span class="split">Plank.</span></h1><p class="who">Freddy Chase × Vavada</p></div>
+  <div class="inner"><div class="duet"><a class="person" href="https://www.instagram.com/freddychase/" target="_blank" rel="noopener" aria-label="Freddy Chase on Instagram"><span class="ring"><img src="assets/freddy-ig.jpg" alt="Freddy Chase"></span><span class="nm"><b>Freddy Chase</b><em><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1.2" class="dot"/></svg>@freddychase</em></span></a><span class="x">×</span><img class="vv" src="assets/vavada.svg" alt="Vavada"></div>
+  <h1><span class="split">Walk the</span><br><span class="split">Plank.</span></h1></div>
   <div class="scrollcue">Scroll</div>
 </section>
 
 <section class="slide half" id="hook">
-  <div class="frame"><div class="bg"><img src="assets/hook.jpg" alt="Concept render: the pirate ship hanging on long cables from the Vavada balloon, a pirate stepping off the plank"></div><div class="shade"></div></div>
+  <div class="frame"><div class="bg"><video muted loop playsinline autoplay preload="metadata" poster="assets/hook-poster.jpg"><source src="assets/hook.mp4" type="video/mp4"></video></div><div class="shade"></div></div>
   <div class="inner"><h2 class="r">What if a pirate ship <span class="grad">sailed the sky?</span></h2>
   <p class="lead r d2">A vintage pirate ship, hung beneath the biggest hot air balloon in the world, above the clouds. A crew of pirates. And every one of them walks the plank, into freefall.</p></div>
 </section>
@@ -233,13 +245,14 @@ function count(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.data
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(!reduced)e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}}),{threshold:.2});
 $$('.slide').forEach(s=>io.observe(s));
 $$('.split').forEach(el=>el.innerHTML=el.textContent.split(' ').map(w=>'<span class="wx">'+[...w].map(c=>'<span class="ch">'+c+'</span>').join('')+'</span>').join(' '));
+const v=$('#hook video');const kick=()=>{if(v.paused){const p=v.play();p&&p.catch(()=>{})}};
+['touchstart','click','scroll'].forEach(e=>addEventListener(e,kick,{passive:true}));
 if(window.gsap&&!reduced){gsap.registerPlugin(ScrollTrigger);
  gsap.fromTo('#hero .wx',{y:60,opacity:0},{y:0,opacity:1,stagger:.14,duration:1.1,ease:'power3.out',delay:.1});
  gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=90%',scrub:1,pin:true,anticipatePin:1}})
   .to('#hero .bg img',{scale:1.28,transformOrigin:'72% 60%',ease:'none'},0)
   .fromTo('#hero .ch',{y:0,rotate:0,opacity:1},{immediateRender:false,y:()=>innerHeight*.9,rotate:()=>gsap.utils.random(-70,70),opacity:0,stagger:{each:.02,from:'start'},ease:'power2.in'},.05)
-  .to('#hero .who,#hero .scrollcue',{opacity:0,duration:.2},0);
- gsap.fromTo('#hook .bg img',{scale:1.1,transformOrigin:'50% 100%'},{scale:1,ease:'none',scrollTrigger:{trigger:'#hook',start:'top bottom',end:'bottom top',scrub:1}});
+  .to('#hero .duet,#hero .scrollcue',{opacity:0,duration:.2},0);
  $$('.duo img').forEach(i=>gsap.fromTo(i,{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:i.parentNode,start:'top bottom',end:'bottom top',scrub:1}}));
  gsap.fromTo('#hook .frame',{clipPath:'circle(12% at 50% 45%)'},{clipPath:'circle(120% at 50% 45%)',ease:'power1.inOut',scrollTrigger:{trigger:'#hook',start:'top 90%',end:'top 5%',scrub:1}});
 }
@@ -251,7 +264,7 @@ function build(){const H=document.documentElement.scrollHeight,W=document.docume
   if(last){const x=W*(ph?.2:.56),y=py+h*(ph?.2:.27);d+=' C '+px+' '+(py+h*.12)+', '+(px+x)/2+' '+(y+30)+', '+x+' '+y;xm.setAttribute('d',`M${x-15} ${y-15}L${x+15} ${y+15}M${x+15} ${y-15}L${x-15} ${y+15}`);return}
   const x=px<W/2?r:l,c=h*(ph?.035:.06);d+=' L '+px+' '+(py+h-c)+' C '+px+' '+(py+h+c*.6)+', '+x+' '+(py+h-c*.6)+', '+x+' '+(py+h+c);px=x});
  dash.setAttribute('d',d);rev.setAttribute('d',d);L=rev.getTotalLength();rev.style.strokeDasharray=L;draw()}
-function draw(){const h=document.documentElement,vh=h.clientHeight;$('#progress').style.width=h.scrollTop/(h.scrollHeight-vh)*100+'%';$('#bar').classList.toggle('solid',h.scrollTop>80);
+function draw(){const h=document.documentElement,vh=h.clientHeight;$('#progress').style.width=h.scrollTop/(h.scrollHeight-vh)*100+'%';$('#bar').classList.toggle('solid',h.scrollTop>80);$('#bar').classList.toggle('past',h.scrollTop>vh*.6);
  const p=Math.max(0,Math.min(1,(h.scrollTop-(S-vh*.6))/((h.scrollHeight-vh)-(S-vh*.6))*1.04));rev.style.strokeDashoffset=L*(1-p);xm.style.opacity=p>.985?1:0}
 addEventListener('scroll',draw,{passive:true});addEventListener('resize',build);addEventListener('load',()=>{window.ScrollTrigger&&ScrollTrigger.refresh();build();setTimeout(build,1200)});build();
 </script>
