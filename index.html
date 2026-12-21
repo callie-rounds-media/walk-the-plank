@@ -163,6 +163,7 @@ h2{font-size:clamp(42px,6.4vw,100px)}
  #close{align-items:flex-end}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1;transform:none;filter:none}}
+@media (max-width:640px){#hero .bg{overflow:hidden}}
 </style>
 </head>
 <body>
@@ -250,7 +251,7 @@ const v=$('#hook video');const kick=()=>{if(v.paused){const p=v.play();p&&p.catc
 if(window.gsap&&!reduced){gsap.registerPlugin(ScrollTrigger);
  gsap.fromTo('#hero .wx',{y:60,opacity:0},{y:0,opacity:1,stagger:.14,duration:1.1,ease:'power3.out',delay:.1});
  gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=90%',scrub:1,pin:true,anticipatePin:1}})
-  .to('#hero .bg img',{scale:1.28,transformOrigin:'72% 60%',ease:'none'},0)
+  .to('#hero .bg img',{scale:1.14,transformOrigin:innerWidth<=640?'50% 0%':'62% 4%',ease:'none'},0)
   .fromTo('#hero .ch',{y:0,rotate:0,opacity:1},{immediateRender:false,y:()=>innerHeight*.9,rotate:()=>gsap.utils.random(-70,70),opacity:0,stagger:{each:.02,from:'start'},ease:'power2.in'},.05)
   .to('#hero .duet,#hero .scrollcue',{opacity:0,duration:.2},0);
  $$('.duo img').forEach(i=>gsap.fromTo(i,{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:i.parentNode,start:'top bottom',end:'bottom top',scrub:1}}));
