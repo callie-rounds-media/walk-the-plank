@@ -57,7 +57,7 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 .scrollcue{position:absolute;bottom:28px;right:var(--pad);z-index:6;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 
 #hook{padding:0}
-.snd{position:fixed;z-index:60;right:24px;bottom:24px;display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(10,8,10,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:500 13px/1 "Inter Tight",sans-serif;letter-spacing:.04em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
+.snd{position:fixed;z-index:9999;right:24px;bottom:24px;display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(10,8,10,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:500 13px/1 "Inter Tight",sans-serif;letter-spacing:.04em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
 .snd.show{opacity:1;pointer-events:auto}
 .snd svg{width:16px;height:16px}
 @media(max-width:820px){.snd{right:16px;bottom:16px}}
@@ -102,7 +102,7 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 .card b{display:block;font-weight:300;font-size:clamp(23px,1.9vw,28px);letter-spacing:-.025em;line-height:1.15;margin-bottom:14px}
 .card p{font-size:15px;color:var(--mute)}
 
-#time{background:radial-gradient(60% 50% at 15% 90%,rgba(255,42,75,.22),transparent 70%),var(--ink)}
+#time{background:var(--ink)}#time .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}#time .shade{background:linear-gradient(0deg,rgba(5,5,7,.92) 0%,rgba(5,5,7,.65) 45%,rgba(5,5,7,.45) 100%)}
 .track{position:relative;margin-top:84px;display:grid;grid-template-columns:repeat(2,1fr)}
 .track:before,.fill{content:"";position:absolute;left:0;top:7px;height:1px}
 .track:before{right:0;background:var(--faint)}
@@ -172,6 +172,8 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 </style>
 </head>
 <body>
+<button class="snd" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Tap for sound</span></button><audio id="music" src="assets/music.mp3" loop preload="none"></audio>
+
 <svg id="route"><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><path class="rev"/></mask></defs><path class="dash" mask="url(#m)"/><path id="xmark"/></svg>
 <div class="progress" id="progress"></div>
 <div class="bar" id="bar"><div class="lock"><img class="av" src="assets/freddy-ig.jpg" alt=""><b>Freddy Chase</b><i>×</i><img src="assets/vavada.svg" alt="Vavada"></div><span>Walk the Plank</span></div>
@@ -189,14 +191,6 @@ h2{font-size:clamp(42px,6.4vw,100px)}
   <p class="lead r d2">A vintage pirate ship, hung beneath the biggest hot air balloon in the world, above the clouds. A crew of pirates. And every one of them walks the plank, into freefall.</p></div>
 </section>
 
-<section class="slide" id="freddy"><div class="inner">
-  <div><div class="eyebrow r">Led by</div><h2 class="r d1">Freddy <span class="grad">Chase.</span></h2>
-  <p class="lead r d2">Pro skydiver, BASE jumper and paraglider. His skydive video went viral worldwide.</p>
-  <div class="stats r d3"><div><b><span data-count="1.8" data-dec="1">1.8</span>B+</b><span>views on his viral skydive video</span></div><div><b><span data-count="4.2" data-dec="1">4.2</span>M+</b><span>combined following across TikTok, Facebook, Instagram and YouTube</span></div></div>
-  <div class="links r d4"><a href="https://www.instagram.com/freddychase/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@freddychase" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@freddychase" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/freddychase4" target="_blank" rel="noopener">Facebook</a></div></div>
-  <div class="photos r d2"><div><img src="assets/freddy-10.jpg" alt="Freddy Chase standing on a board high above a city"></div><div><img src="assets/freddy-19.jpg" alt="Freddy Chase stepping off a hot air balloon basket"></div><div><img src="assets/freddy-17.jpg" alt="Freddy Chase beneath a hot air balloon at sunrise"></div></div>
-</div></section>
-
 <section class="slide half" id="concept">
   <div class="bg"><img src="assets/swords.jpg?v=21" alt="Concept render: pirates in a staged sword fight on the deck, each wearing a parachute"></div><div class="shade"></div>
   <div class="inner"><div><div class="eyebrow r">The concept</div><h2 class="r d1">The <span class="grad">build.</span></h2></div>
@@ -210,6 +204,14 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 
 <section class="duo" aria-label="Concept renders"><div><img src="assets/blonde.jpg" alt="Concept render: a pirate on deck at sunrise with a cutlass on their shoulder"></div><div><img src="assets/jump.jpg" alt="Concept render: a pirate leaping off the plank while the crew cheers"></div></section>
 
+<section class="slide" id="freddy"><div class="inner">
+  <div><div class="eyebrow r">Led by</div><h2 class="r d1">Freddy <span class="grad">Chase.</span></h2>
+  <p class="lead r d2">Pro skydiver, BASE jumper and paraglider. His skydive video went viral worldwide.</p>
+  <div class="stats r d3"><div><b><span data-count="1.8" data-dec="1">1.8</span>B+</b><span>views on his viral skydive video</span></div><div><b><span data-count="4.2" data-dec="1">4.2</span>M+</b><span>combined following across TikTok, Facebook, Instagram and YouTube</span></div></div>
+  <div class="links r d4"><a href="https://www.instagram.com/freddychase/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@freddychase" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@freddychase" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/freddychase4" target="_blank" rel="noopener">Facebook</a></div></div>
+  <div class="photos r d2"><div><img src="assets/freddy-10.jpg" alt="Freddy Chase standing on a board high above a city"></div><div><img src="assets/freddy-19.jpg" alt="Freddy Chase stepping off a hot air balloon basket"></div><div><img src="assets/freddy-17.jpg" alt="Freddy Chase beneath a hot air balloon at sunrise"></div></div>
+</div></section>
+
 <section class="slide" id="gets"><div class="inner">
   <div class="eyebrow r">The partnership</div><h2 class="r d1">What Vavada <span class="grad">gets.</span></h2>
   <div class="cards r d2">
@@ -220,7 +222,7 @@ h2{font-size:clamp(42px,6.4vw,100px)}
   </div>
 </div></section>
 
-<section class="slide" id="time"><div class="inner">
+<section class="slide" id="time"><div class="bg"><img src="assets/helm.jpg" alt="Concept render: a pirate at the ship's wheel above the clouds at sunset" loading="lazy"></div><div class="shade"></div><div class="inner">
   <div class="eyebrow r">Timeline</div><h2 class="r d1">From green light <span class="grad">to takeoff.</span></h2>
   <div class="track r d2"><div class="fill"></div>
     <div class="stop"><i></i><em>By December 31st, 2026</em><b>Green light</b><span>This is a full build, so approval starts construction.</span></div>
@@ -255,7 +257,7 @@ const v=$('#hook video');const kick=()=>{if(v.paused){const p=v.play();p&&p.catc
 ['touchstart','click','scroll'].forEach(e=>addEventListener(e,kick,{passive:true}));
 const snd=document.querySelector('.snd'),mu=document.getElementById('music');const setS=on=>{snd.querySelector('span').textContent=on?'Sound on':'Tap for sound';snd.querySelector('.w').setAttribute('d',on?'M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14':'M23 9l-6 6M17 9l6 6');snd.setAttribute('aria-label',on?'Turn sound off':'Turn sound on')};
 snd.addEventListener('click',e=>{e.stopPropagation();if(mu.paused){mu.play().then(()=>setS(true)).catch(()=>{})}else{mu.pause();setS(false)}});
-new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)snd.classList.add('show')}),{threshold:.3}).observe($('#hook'));
+const shS=()=>{if(scrollY>innerHeight*.5){snd.classList.add('show');removeEventListener('scroll',shS)}};addEventListener('scroll',shS,{passive:true});shS();
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!mu.paused){mu.pause();mu.dataset.r=1}else if(!document.hidden&&mu.dataset.r){mu.dataset.r='';mu.play().catch(()=>{})}});
 
 
@@ -280,6 +282,5 @@ function draw(){const h=document.documentElement,vh=h.clientHeight;$('#progress'
  const p=Math.max(0,Math.min(1,(h.scrollTop-(S-vh*.6))/((h.scrollHeight-vh)-(S-vh*.6))*1.04));rev.style.strokeDashoffset=L*(1-p);xm.style.opacity=p>.985?1:0}
 addEventListener('scroll',draw,{passive:true});addEventListener('resize',build);addEventListener('load',()=>{window.ScrollTrigger&&ScrollTrigger.refresh();build();setTimeout(build,1200)});build();
 </script>
-<button class="snd" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w" d="M23 9l-6 6M17 9l6 6"/></svg><span>Tap for sound</span></button><audio id="music" src="assets/music.mp3" loop preload="none"></audio>
 </body>
 </html>
