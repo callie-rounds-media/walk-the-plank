@@ -67,7 +67,7 @@ h2{font-weight:200;letter-spacing:-.035em;line-height:1;font-size:clamp(34px,5.6
 <section class="intro">
   <div class="tag" style="position:static;margin-bottom:24px">Walk the Plank</div>
   <h2>Five ways to show <span class="grad">the photos.</span></h2>
-  <p>Each option replaces the “Then the crew walks the plank” slide. Scroll through all five and tell me which number you like.</p>
+  <p>Each option replaces the “Then the crew walks the plank” slide. They all play on their own, so scroll on whenever you like. Tell me which number you like.</p>
 </section>
 
 <!-- 1 -->
@@ -80,7 +80,7 @@ h2{font-weight:200;letter-spacing:-.035em;line-height:1;font-size:clamp(34px,5.6
 <div class="gap">Option 2 next</div>
 
 <!-- 2 -->
-<section class="pin" id="o2" style="height:500vh"><div class="stage">
+<section class="pin" id="o2"><div class="stage">
   <div class="tag">Option 2<b>Scroll filmstrip</b></div>
   <div class="cap"><h2>Then the crew walks the plank, <span class="grad">straight into a skydive.</span></h2></div>
   <div class="track"></div>
@@ -88,7 +88,7 @@ h2{font-weight:200;letter-spacing:-.035em;line-height:1;font-size:clamp(34px,5.6
 <div class="gap">Option 3 next</div>
 
 <!-- 3 -->
-<section class="pin" id="o3" style="height:500vh"><div class="stage">
+<section class="pin" id="o3"><div class="stage">
   <div class="tag">Option 3<b>Photos falling from the sky</b></div>
   <div class="cap"><h2>Then the crew walks the plank, <span class="grad">straight into a skydive.</span></h2></div>
   <div class="pile"></div>
@@ -96,7 +96,7 @@ h2{font-weight:200;letter-spacing:-.035em;line-height:1;font-size:clamp(34px,5.6
 <div class="gap">Option 4 next</div>
 
 <!-- 4 -->
-<section class="pin" id="o4" style="height:450vh"><div class="stage">
+<section class="pin" id="o4"><div class="stage">
   <div class="tag">Option 4<b>Spinning ring</b></div>
   <div class="cap"><h2>Then the crew walks the plank, <span class="grad">straight into a skydive.</span></h2></div>
   <div class="ring"></div>
@@ -104,7 +104,7 @@ h2{font-weight:200;letter-spacing:-.035em;line-height:1;font-size:clamp(34px,5.6
 <div class="gap">Option 5 next</div>
 
 <!-- 5 -->
-<section class="pin" id="o5" style="height:600vh"><div class="stage">
+<section class="pin" id="o5"><div class="stage">
   <div class="tag">Option 5<b>Dive through the photos</b></div>
   <div class="z"></div>
   <div class="cap"><h2>Then the crew walks the plank, <span class="grad">straight into a skydive.</span></h2></div>
@@ -127,39 +127,52 @@ function next(){const f=fr.children,t=tk.children;k=(k+1)%N;
   [...t].forEach((e,i)=>{e.classList.toggle('on',i===k);e.classList.toggle('done',i<k)});}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!timer){next();timer=setInterval(next,4000)}else if(!e.isIntersecting&&timer){clearInterval(timer);timer=null}}),{threshold:.4}).observe($('#o1'));
 
-/* 2 coverflow */
-const tr=$('#o2 .track');P.forEach(src=>{const c=document.createElement('div');c.className='card';c.style.backgroundImage=bg(src);tr.appendChild(c)});
-function o2(){const p=prog($('#o2')),cards=[...tr.children],cw=cards[0].offsetWidth,gap=innerWidth*.03;
-  const total=(cw+gap)*(N-1),x=innerWidth/2-cw/2-p*total;
-  tr.style.transform=`translate3d(${x}px,-50%,0)`;tr.style.marginTop='4vh';
-  cards.forEach((c,i)=>{const cx=x+i*(cw+gap)+cw/2-innerWidth/2,d=Math.max(-1,Math.min(1,cx/(innerWidth*.6)));
-    c.style.transform=`rotateY(${-d*38}deg) scale(${1-Math.abs(d)*.18})`;c.style.opacity=1-Math.abs(d)*.45;c.style.filter=`brightness(${1-Math.abs(d)*.35})`;});}
+/* clocks: each option plays on its own, only while on screen */
+const clock={};['o2','o3','o4','o5'].forEach(id=>{clock[id]={t:0,on:false}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{clock[e.target.id].on=e.isIntersecting}),{threshold:.15});
+Object.keys(clock).forEach(id=>io.observe(document.getElementById(id)));
+const wrap=(x,n)=>((x%n)+n)%n;
 
-/* 3 falling polaroids */
+/* 2 coverflow: slow continuous drift to the right */
+const tr=$('#o2 .track');P.forEach(src=>{const c=document.createElement('div');c.className='card';c.style.backgroundImage=bg(src);tr.appendChild(c)});
+tr.style.transform='translate3d(0,-50%,0)';tr.style.marginTop='4vh';tr.style.left='0';tr.style.display='block';tr.style.width='100%';
+[...tr.children].forEach(c=>{c.style.position='absolute';c.style.top='0'});
+function o2(t){const s=t/3.6,cards=[...tr.children],cw=cards[0].offsetWidth,gap=innerWidth*.03,ch=cards[0].offsetHeight;
+  tr.style.height=ch+'px';tr.style.transform=`translate3d(0,${-ch/2}px,0)`;
+  cards.forEach((c,i)=>{let u=wrap(i+s,N);if(u>N/2)u-=N; // moves right over time
+    const cx=u*(cw+gap),d=Math.max(-1,Math.min(1,cx/(innerWidth*.6)));
+    c.style.left=(innerWidth/2-cw/2)+'px';
+    c.style.transform=`translateX(${cx}px) rotateY(${-d*38}deg) scale(${1-Math.abs(d)*.18})`;c.style.opacity=1-Math.abs(d)*.45;c.style.filter=`brightness(${1-Math.abs(d)*.35})`;c.style.zIndex=100-Math.round(Math.abs(u)*10);});}
+
+/* 3 falling polaroids: drop one by one, then clear and start again */
 const pile=$('#o3 .pile'),rot=P.map((_,i)=>((i*47)%17-8)*1.1),off=P.map((_,i)=>[((i*61)%13-6)*1.2,((i*37)%11-5)*1.1]);
 P.forEach(src=>{const d=document.createElement('div');d.className='pol';d.innerHTML=`<div style="background-image:${bg(src)}"></div>`;pile.appendChild(d)});
-function o3(){const p=prog($('#o3'))*N;[...pile.children].forEach((e,i)=>{const t=Math.min(1,Math.max(0,p-i));
-  const ease=1-Math.pow(1-t,3),y=(1-ease)*-120,spin=rot[i]+(1-ease)*(i%2?40:-40);
-  e.style.opacity=t>0?1:0;
+function o3(t){const cyc=N+2.5,p=wrap(t/1.9,cyc),fade=p>N+1.5?Math.max(0,1-(p-N-1.5)):1;
+  [...pile.children].forEach((e,i)=>{const k=Math.min(1,Math.max(0,(p-i)/0.9)),ease=1-Math.pow(1-k,3),y=(1-ease)*-120,spin=rot[i]+(1-ease)*(i%2?40:-40);
+  e.style.opacity=k>0?fade:0;
   e.style.transform=`translate(calc(-50% + ${off[i][0]}vw), calc(-50% + ${off[i][1]}vh + ${y}vh)) rotate(${spin}deg) scale(${1+(1-ease)*.25})`;
   e.style.zIndex=i+1;});}
 
-/* 4 3D ring */
+/* 4 3D ring: slow spin */
 const ring=$('#o4 .ring');P.forEach((src,i)=>{const d=document.createElement('div');d.className='panel';d.style.backgroundImage=bg(src);ring.appendChild(d)});
-function o4(){const p=prog($('#o4')),w=Math.min(innerWidth*(innerWidth<700?.62:.34),520),R=(w/2)/Math.tan(Math.PI/N)*1.08;
+function o4(t){const w=Math.min(innerWidth*(innerWidth<700?.62:.34),520),R=(w/2)/Math.tan(Math.PI/N)*1.08;
   ring.style.setProperty('--w',w+'px');
   [...ring.children].forEach((e,i)=>e.style.transform=`rotateY(${i*360/N}deg) translateZ(${R}px)`);
-  ring.style.transform=`translateZ(${-R}px) rotateX(-6deg) rotateY(${-p*360*(N-1)/N}deg)`;}
+  ring.style.transform=`translateZ(${-R}px) rotateX(-6deg) rotateY(${-t*360/44}deg)`;}
 
-/* 5 dive through */
+/* 5 dive through: fly through the photos, looping */
 const z=$('#o5 .z');P.forEach(src=>{const d=document.createElement('div');d.className='lay';d.style.backgroundImage=bg(src);z.appendChild(d)});
-function o5(){const p=prog($('#o5'))*(N-1);[...z.children].forEach((e,i)=>{const d=i-p; // d>0 ahead, d<0 passed
-  const tz=-d*900, op=d<-0.3?0:d<0?1+d/0.3:Math.max(0,1-d*0.55);
-  e.style.transform=`translateZ(${tz}px) rotate(${(i%2?1:-1)*d*2}deg)`;e.style.opacity=op;e.style.zIndex=100-i;
+function o5(t){const u=t/3.4,f=u-Math.floor(u),g=f<0.5?0:(1-Math.cos(Math.PI*(f-0.5)/0.5))/2,p=Math.floor(u)+g;[...z.children].forEach((e,i)=>{let d=wrap(i-p,N);if(d>N-0.4)d-=N;
+  const ease=d<0?d:d<1?Math.pow(Math.max(0,d-0.0),1)*1:d; 
+  const tz=-ease*900, op=d<-0.3?0:d<0?1+d/0.3:Math.max(0,1-d*0.55);
+  e.style.transform=`translateZ(${tz}px) rotate(${(i%2?1:-1)*d*2}deg)`;e.style.opacity=op;e.style.zIndex=Math.round(100-d*10);
   e.style.filter=d<0?"none":`brightness(${1-Math.min(d,1)*.4})`;});}
 
-function tick(){o2();o3();o4();o5()}
-addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',tick);tick();
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  for(const id in clock){if(clock[id].on)clock[id].t+=dt}
+  o2(clock.o2.t);o3(clock.o3.t);o4(clock.o4.t);o5(clock.o5.t);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>
