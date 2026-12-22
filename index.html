@@ -89,6 +89,7 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 #plank .bg img{object-position:50% 50%}
 #plank h2{margin-left:66%;font-size:clamp(32px,3.6vw,60px)}
 #plank .inner{padding:92px var(--pad) 0}
+#freddy{min-height:0;padding-top:56px}
 #hook .bg img{object-position:50% 100%}
 
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;position:relative}
@@ -204,17 +205,19 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 
 <section class="cring" id="crew-reel" aria-label="Concept renders of the pirate crew">
 <style>
-.cring{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;perspective:1600px;background:radial-gradient(ellipse at 50% 50%,#2b1a10 0%,#050507 70%);margin-top:10vh}
-@media(max-width:700px){.cring{height:62vh;min-height:0;margin-top:4vh}}
+.cring{position:relative;height:54vh;min-height:400px;overflow:hidden;perspective:1600px;background:radial-gradient(ellipse at 50% 50%,#2b1a10 0%,#050507 70%);margin-top:1.5vh}
+.cring.big{height:96vh;height:96svh}
+@media(max-width:700px){.cring{height:48vh;min-height:0;margin-top:1vh}.cring.big{height:64vh}}
 .cring .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
 .cring .panel{position:absolute;width:var(--w);aspect-ratio:3/2;left:calc(var(--w) / -2);top:calc(var(--w) / -3);background-size:cover;background-position:center;border-radius:10px;backface-visibility:hidden;box-shadow:0 0 60px rgba(255,140,60,.12)}
 </style>
 <div class="ring"></div>
 <script>
-(function(){const P=['brawl','laugh','wheel','rigging','blonde','playfight','lean','plank','jump','freefall'],N=P.length;
+(function(){const P=['brawl','laugh','rigging','blonde','playfight','lean','jump'],N=P.length;
 const sec=document.getElementById('crew-reel'),ring=sec.querySelector('.ring');
 P.forEach(f=>{const d=document.createElement('div');d.className='panel';d.setAttribute('role','img');d.setAttribute('aria-label','Concept render');d.style.backgroundImage="url('assets/show/"+f+".jpg')";ring.appendChild(d)});
-let R=0;const size=()=>{const w=Math.min(innerWidth*(innerWidth<700?.62:.34),520);R=(w/2)/Math.tan(Math.PI/N)*1.08;ring.style.setProperty('--w',w+'px');[...ring.children].forEach((el,i)=>el.style.transform='rotateY('+(i*360/N)+'deg) translateZ('+R+'px)')};
+const big=/[?&]ring=big/.test(location.search);if(big)sec.classList.add('big');
+let R=0;const size=()=>{const w=big?Math.min(innerWidth*(innerWidth<700?.8:.5),900):Math.min(innerWidth*(innerWidth<700?.62:.34),520);R=(w/2)/Math.tan(Math.PI/N)*1.08;ring.style.setProperty('--w',w+'px');[...ring.children].forEach((el,i)=>el.style.transform='rotateY('+(i*360/N)+'deg) translateZ('+R+'px)')};
 size();addEventListener('resize',size);
 let on=false,a=0,last=performance.now();new IntersectionObserver(x=>on=x[0].isIntersecting,{rootMargin:'100px'}).observe(sec);
 (function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(on)a+=dt*9;ring.style.transform='translateZ('+(-R)+'px) rotateX(-6deg) rotateY('+(-a)+'deg)';requestAnimationFrame(loop)})(last);
@@ -240,6 +243,10 @@ let on=false,a=0,last=performance.now();new IntersectionObserver(x=>on=x[0].isIn
     <div class="card"><b>All raw footage</b><p>With usage rights across Vavada's channels.</p></div>
   </div>
 </div></section>
+
+<section class="shipshot" aria-label="Concept render: the Vavada pirate ship under the balloon as a pirate leaps off the plank"><img src="assets/ship-jump.jpg" alt="Concept render: the Vavada pirate ship hanging under the Vavada balloon above the clouds as a pirate leaps off the plank" loading="lazy"></section>
+<style>.shipshot{position:relative;height:100vh;height:100svh;overflow:hidden;background:#050507}.shipshot img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.6,.2,1)}.shipshot.in img{transform:scale(1)}@media(max-width:700px){.shipshot{height:70vh}.shipshot img{object-position:72% 50%}}</style>
+<script>new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{threshold:.25}).observe(document.querySelector('.shipshot'));</script>
 
 <section class="slide" id="time"><div class="bg"><img src="assets/helm.jpg" alt="Concept render: a pirate at the ship's wheel above the clouds at sunset" loading="lazy"></div><div class="shade"></div><div class="inner">
   <div class="eyebrow r">Timeline</div><h2 class="r d1">From green light <span class="grad">to takeoff.</span></h2>
@@ -291,7 +298,7 @@ if(window.gsap&&!reduced){gsap.registerPlugin(ScrollTrigger);
 }
 // route line + X
 const svg=$('#route'),dash=$('.dash'),rev=$('.rev'),xm=$('#xmark'),from=$('#freddy');let L=0,S=0;
-function build(){const H=document.documentElement.scrollHeight,W=document.documentElement.clientWidth;svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.height=H+'px';
+function build(){svg.style.height='0px';const H=document.documentElement.scrollHeight,W=document.documentElement.clientWidth;svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.height=H+'px';
  const top=e=>e.getBoundingClientRect().top+scrollY;S=top(from);const sl=$$('.slide').slice(2);let px=W<=640?7:W*.018,d='M '+px+' '+S;
  sl.forEach((s,i)=>{const last=s.id==='close',h=s.offsetHeight,py=top(s),ph=W<=640,l=ph?7:W*.018,r=W-l;
   if(last){const x=W*(ph?.2:.56),y=py+h*(ph?.2:.27);d+=' C '+px+' '+(py+h*.12)+', '+(px+x)/2+' '+(y+30)+', '+x+' '+y;xm.setAttribute('d',`M${x-15} ${y-15}L${x+15} ${y+15}M${x+15} ${y-15}L${x-15} ${y+15}`);return}
@@ -299,7 +306,7 @@ function build(){const H=document.documentElement.scrollHeight,W=document.docume
  dash.setAttribute('d',d);rev.setAttribute('d',d);L=rev.getTotalLength();rev.style.strokeDasharray=L;draw()}
 function draw(){const h=document.documentElement,vh=h.clientHeight;$('#progress').style.width=h.scrollTop/(h.scrollHeight-vh)*100+'%';$('#bar').classList.toggle('solid',h.scrollTop>80);$('#bar').classList.toggle('past',h.scrollTop>vh*.6);
  const p=Math.max(0,Math.min(1,(h.scrollTop-(S-vh*.6))/((h.scrollHeight-vh)-(S-vh*.6))*1.04));rev.style.strokeDashoffset=L*(1-p);xm.style.opacity=p>.985?1:0}
-addEventListener('scroll',draw,{passive:true});addEventListener('resize',build);addEventListener('load',()=>{window.ScrollTrigger&&ScrollTrigger.refresh();build();setTimeout(build,1200)});build();
+addEventListener('scroll',draw,{passive:true});addEventListener('resize',build);let rbT;new ResizeObserver(()=>{clearTimeout(rbT);rbT=setTimeout(build,200)}).observe(document.querySelector('#close'));$$('section').forEach(s=>{let h=s.offsetHeight;new ResizeObserver(()=>{if(Math.abs(s.offsetHeight-h)>2){h=s.offsetHeight;clearTimeout(rbT);rbT=setTimeout(build,200)}}).observe(s)});addEventListener('load',()=>{window.ScrollTrigger&&ScrollTrigger.refresh();build();setTimeout(build,1200)});build();
 </script>
 </body>
 </html>
