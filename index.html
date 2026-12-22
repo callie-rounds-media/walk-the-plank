@@ -202,22 +202,23 @@ h2{font-size:clamp(42px,6.4vw,100px)}
   <div class="inner"><h2 class="r">Then the crew walks the plank, <span class="grad">straight into a skydive.</span></h2></div>
 </section>
 
-<section class="pcar" id="crew-reel" aria-label="Concept renders of the pirate crew">
+<section class="cring" id="crew-reel" aria-label="Concept renders of the pirate crew">
 <style>
-.pcar{position:relative;padding:4px 0 6px;overflow:hidden;background:#0a0a0b}
-.pcar .pc-row{display:flex;gap:4px;width:max-content;will-change:transform;margin-bottom:4px}
-.pcar .pc-row img{height:clamp(220px,34vh,380px);aspect-ratio:3/2;object-fit:cover;flex:none;display:block}
-@media (max-width:640px){.pcar .pc-row img{height:44vw}}
+.cring{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;perspective:1600px;background:radial-gradient(ellipse at 50% 50%,#2b1a10 0%,#050507 70%);margin-top:10vh}
+@media(max-width:700px){.cring{height:62vh;min-height:0;margin-top:4vh}}
+.cring .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.cring .panel{position:absolute;width:var(--w);aspect-ratio:3/2;left:calc(var(--w) / -2);top:calc(var(--w) / -3);background-size:cover;background-position:center;border-radius:10px;backface-visibility:hidden;box-shadow:0 0 60px rgba(255,140,60,.12)}
 </style>
-<div class="pc-row" data-speed="34"></div><div class="pc-row" data-speed="24"></div>
+<div class="ring"></div>
 <script>
-(function(){const R=[[['brawl','the crew in a staged brawl on deck'],['laugh','a pirate laughing at the ship\'s rail'],['plank','the pirate ship under the Vavada balloon above the clouds'],['rigging','two pirates climbing the rigging']],
-[['blonde','a pirate on deck at sunrise with a cutlass on her shoulder'],['freefall','pirates in freefall below the ship'],['lean','a pirate leaning on the ship\'s wheel'],['playfight','two pirates in a sword fight']]];
-const rows=[...document.querySelectorAll('#crew-reel .pc-row')];
-rows.forEach((row,r)=>{const set=R[r];[...set,...set,...set].forEach(([f,a])=>{const im=new Image();im.src='assets/show/'+f+'.jpg';im.alt='Concept render: '+a;im.loading='lazy';im.decoding='async';row.appendChild(im)})});
-let on=false,t=0,last=performance.now();new IntersectionObserver(e=>on=e[0].isIntersecting,{rootMargin:'200px'}).observe(document.getElementById('crew-reel'));
-(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(on)t+=dt;
- rows.forEach(row=>{const third=row.scrollWidth/3;if(!third)return;const x=(t*+row.dataset.speed)%third;row.style.transform='translateX('+(-x)+'px)'});requestAnimationFrame(loop)})(performance.now());})();
+(function(){const P=['brawl','laugh','wheel','rigging','blonde','playfight','lean','plank','jump','freefall'],N=P.length;
+const sec=document.getElementById('crew-reel'),ring=sec.querySelector('.ring');
+P.forEach(f=>{const d=document.createElement('div');d.className='panel';d.setAttribute('role','img');d.setAttribute('aria-label','Concept render');d.style.backgroundImage="url('assets/show/"+f+".jpg')";ring.appendChild(d)});
+let R=0;const size=()=>{const w=Math.min(innerWidth*(innerWidth<700?.62:.34),520);R=(w/2)/Math.tan(Math.PI/N)*1.08;ring.style.setProperty('--w',w+'px');[...ring.children].forEach((el,i)=>el.style.transform='rotateY('+(i*360/N)+'deg) translateZ('+R+'px)')};
+size();addEventListener('resize',size);
+let on=false,a=0,last=performance.now();new IntersectionObserver(x=>on=x[0].isIntersecting,{rootMargin:'100px'}).observe(sec);
+(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(on)a+=dt*9;ring.style.transform='translateZ('+(-R)+'px) rotateX(-6deg) rotateY('+(-a)+'deg)';requestAnimationFrame(loop)})(last);
+})();
 </script>
 </section>
 
