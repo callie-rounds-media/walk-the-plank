@@ -202,7 +202,25 @@ h2{font-size:clamp(42px,6.4vw,100px)}
   <div class="inner"><h2 class="r">Then the crew walks the plank, <span class="grad">straight into a skydive.</span></h2></div>
 </section>
 
-<section class="duo" aria-label="Concept renders"><div><img src="assets/blonde.jpg" alt="Concept render: a pirate on deck at sunrise with a cutlass on their shoulder"></div><div><img src="assets/jump.jpg" alt="Concept render: a pirate leaping off the plank while the crew cheers"></div></section>
+<section class="pcar" id="crew-reel" aria-label="Concept renders of the pirate crew">
+<style>
+.pcar{position:relative;padding:4px 0 6px;overflow:hidden;background:#0a0a0b}
+.pcar .pc-row{display:flex;gap:4px;width:max-content;will-change:transform;margin-bottom:4px}
+.pcar .pc-row img{height:clamp(220px,34vh,380px);aspect-ratio:3/2;object-fit:cover;flex:none;display:block}
+@media (max-width:640px){.pcar .pc-row img{height:44vw}}
+</style>
+<div class="pc-row" data-speed="34"></div><div class="pc-row" data-speed="24"></div>
+<script>
+(function(){const R=[[['brawl','the crew in a staged brawl on deck'],['laugh','a pirate laughing at the ship\'s rail'],['plank','the pirate ship under the Vavada balloon above the clouds'],['rigging','two pirates climbing the rigging']],
+[['blonde','a pirate on deck at sunrise with a cutlass on her shoulder'],['freefall','pirates in freefall below the ship'],['lean','a pirate leaning on the ship\'s wheel'],['playfight','two pirates in a sword fight']]];
+const rows=[...document.querySelectorAll('#crew-reel .pc-row')];
+rows.forEach((row,r)=>{const set=R[r];[...set,...set,...set].forEach(([f,a])=>{const im=new Image();im.src='assets/show/'+f+'.jpg';im.alt='Concept render: '+a;im.loading='lazy';im.decoding='async';row.appendChild(im)})});
+let on=false,t=0,last=performance.now();new IntersectionObserver(e=>on=e[0].isIntersecting,{rootMargin:'200px'}).observe(document.getElementById('crew-reel'));
+(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(on)t+=dt;
+ rows.forEach(row=>{const third=row.scrollWidth/3;if(!third)return;const x=(t*+row.dataset.speed)%third;row.style.transform='translateX('+(-x)+'px)'});requestAnimationFrame(loop)})(performance.now());})();
+</script>
+</section>
+
 
 <section class="slide" id="freddy"><div class="inner">
   <div><div class="eyebrow r">Led by</div><h2 class="r d1">Freddy <span class="grad">Chase.</span></h2>
